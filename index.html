@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contabilidade Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Ubuntu', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4a4a4a 0%, #2c2c2c 50%, #000000 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 
+                0 8px 32px 0 rgba(31, 38, 135, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: #FFD700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            font-weight: 600; /* Ubuntu Semibold */
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+            position: relative;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            border-radius: 2px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out both;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+
+        .section-header {
+            padding: 20px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .section-header h2 {
+            color: #FFD700;
+            text-transform: uppercase;
+            font-size: 1.3rem;
+            font-weight: 600; /* Ubuntu Semibold */
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            color: #FFD700;
+            transition: transform 0.3s ease;
+            font-weight: 300; /* Ubuntu Light */
+        }
+
+        .section.collapsed .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            padding: 0 30px 30px;
+            max-height: 500px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+        }
+
+        .section.collapsed .section-content {
+            max-height: 0;
+            padding: 0 30px;
+            opacity: 0;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 300; /* Ubuntu Light */
+            font-family: 'Ubuntu', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 4px 15px rgba(40, 167, 69, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 0.6s ease-out both;
+        }
+
+        button:nth-child(1) { animation-delay: 0.8s; }
+        button:nth-child(2) { animation-delay: 0.9s; }
+        button:nth-child(3) { animation-delay: 1.0s; }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                0 8px 25px rgba(40, 167, 69, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        button:active {
+            transform: translateY(-1px) scale(0.98);
+            box-shadow: 
+                0 4px 15px rgba(40, 167, 69, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            button {
+                padding: 12px 20px;
+                font-size: 13px;
+                max-width: 100%;
+            }
+            
+            .section-header {
+                padding: 15px 20px;
+            }
+            
+            .section-content {
+                padding: 0 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CONTABILIDADE DIGITAL | MATERIAL</h1>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>AÇÕES INICIAIS</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="buttons-container">
+                    <button onclick="openPopup('https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=10115&palavraChave=Como%20convidar%20clientes%20para%20Contabilidade%20Digital?&modulosSelecionados=0&intencaoID=0')">CONVIDAR CLIENTE</button>
+                    <button onclick="openPopup('https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=11336&palavraChave=Como%20aceitar%20convite%20Contabilidade%20Digital%20e%20fazer%20os%20consentimentos?&modulosSelecionados=0&intencaoID=0')">CLIENTE ACEITA CONVITE</button>
+                    <button onclick="openPopup('https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=11135&palavraChave=Como%20fazer%20consentimento%20Contabilidade%20Digital%20pelo%20APP?&modulosSelecionados=0&intencaoID=0')">CLIENTE REALIZA OPEN FINANCE</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>PARÂMETROS NO SISTEMA</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="buttons-container">
+                    <button onclick="openPopup('https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=9028&palavraChave=Como%20configurar%20integra%C3%A7%C3%A3o%20extrato%20banc%C3%A1rio%20Contabilidade%20Digital?&modulosSelecionados=0&intencaoID=0')">CONFIGURAR PARÂMETROS | CONTABILIDADE</button>
+                    <button onclick="openPopup('https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=9029&palavraChave=Como%20configurar%20contabiliza%C3%A7%C3%A3o%20Extrato%20Banc%C3%A1rio%20Contabilidade%20Digital?&modulosSelecionados=0&intencaoID=0')">DE-PARA | CONTA E HISTÓRICO</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>MÓDULO HONORÁRIOS</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="buttons-container">
+                    <button onclick="openPopup('https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=9007&palavraChave=Como%20gerar%20boleto%20no%20Dom%C3%ADnio%20Conta%20PJ?&modulosSelecionados=0&intencaoID=0')">GERAR BOLETO</button>
+                    <button onclick="openPopup('https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=629&palavraChave=Como%20excluir%20boletos%20emitidos?&modulosSelecionados=0&intencaoID=0')">EXCLUIR BOLETO</button>
+                    <button onclick="openPopup('https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=3075&palavraChave=ALTERAR%20VENCIMENTO&modulosSelecionados=0&intencaoID=0')">ALTERAR VENCIMENTO BOLETO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('collapsed');
+        }
+
+        function openPopup(url) {
+            // Abrir popup maximizado
+            const popup = window.open(
+                url, 
+                '_blank', 
+                `width=${screen.availWidth},height=${screen.availHeight},left=0,top=0,resizable=yes,scrollbars=yes,status=yes,menubar=no,toolbar=no,location=no`
+            );
+            
+            // Tentar maximizar a janela se possível
+            if (popup) {
+                popup.moveTo(0, 0);
+                popup.resizeTo(screen.availWidth, screen.availHeight);
+                popup.focus();
+            }
+        }
+
+        // Inicializar com todas as seções recolhidas
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('collapsed');
+            });
+        });
+    </script>
+</body>
+</html>
+
